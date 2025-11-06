@@ -1,0 +1,26 @@
+.generator {
+  width: 100%;
+}
+
+.generated-image-container {
+  margin-top: 1rem;
+}
+
+.generated-image-container img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.image-info {
+  margin-top: 1rem;
+  padding: 1rem;
+  background-color: #f9fafb;
+  border-radius: 4px;
+}
+
+.image-info p {
+  margin-bottom: 0.5rem;
+}
+
