@@ -3,6 +3,9 @@
 // Mock/Demo Image Generation Service for testing
 // Generates simple placeholder images without requiring API keys
 import sharp from 'sharp';
+import fs from 'fs/promises';
+import path from 'path';
+import config from '../config/index.js';
 
 class MockImageService {
 	constructor() {
@@ -61,6 +64,18 @@ class MockImageService {
 	}
 
 	async generateImage(prompt, size = '1024x1024') {
+		// Special case for the word Ganesh in the prompt
+		if (prompt.toLowerCase().includes('ganesh')) {
+			try {
+				const imagePath = path.join(config.paths.assets, 'ganesh.jpg');
+				const imageBuffer = await fs.readFile(imagePath);
+				return imageBuffer;
+			} catch (error) {
+				console.error('Error reading ganesh.jpg:', error);
+				// Fallback to gradient if the image is missing
+			}
+		}
+
 		try {
 			// Parse size
 			const [width, height] = size.split('x').map(Number);

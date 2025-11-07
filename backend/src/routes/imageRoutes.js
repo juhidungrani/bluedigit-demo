@@ -111,5 +111,17 @@ router.get('/images/:date/:filename', async (req, res) => {
   }
 });
 
+// Delete an image
+router.delete('/images/:date/:filename', async (req, res) => {
+	try {
+		const { date, filename } = req.params;
+		await storageService.deleteImage(date, filename);
+		res.json({ success: true, message: 'Image deleted successfully.' });
+	} catch (error) {
+		console.error('Error deleting image:', error);
+		res.status(500).json({ success: false, message: 'Failed to delete image.' });
+	}
+});
+
 export default router;
 

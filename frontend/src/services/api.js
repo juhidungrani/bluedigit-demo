@@ -18,7 +18,11 @@ export const imageAPI = {
     api.get(`/images/${id}`),
   
   getImageUrl: (date, filename) => 
-    `/api/images/${date}/${filename}`
+    `/api/images/${date}/${filename}`,
+
+  deleteImage(date, filename) {
+    return api.delete(`/images/${date}/${filename}`);
+  }
 };
 
 export const configAPI = {

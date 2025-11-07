@@ -126,6 +126,20 @@ class StorageService {
       throw new Error(`Failed to get image: ${error.message}`);
     }
   }
+
+  async deleteImage(date, filename) {
+    const imagePath = path.join(config.paths.generated, date, filename);
+    const metadataPath = `${imagePath}.json`;
+
+    try {
+      await fs.unlink(imagePath);
+      await fs.unlink(metadataPath);
+      return { success: true, message: 'Image and metadata deleted.' };
+    } catch (error) {
+      console.error('Error deleting image:', error);
+      throw new Error('Failed to delete image.');
+    }
+  }
 }
 
 export default new StorageService();

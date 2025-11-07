@@ -17,3 +17,40 @@
   text-transform: uppercase;
 }
 
+.image-card .image-info {
+	padding: 15px;
+	text-align: left;
+}
+
+.image-card .image-info p {
+	margin: 0 0 10px;
+	font-size: 0.9rem;
+	color: #666;
+}
+
+.image-card .image-info strong {
+	color: #333;
+}
+
+.delete-button {
+	position: absolute;
+	top: 10px;
+	right: 10px;
+	background-color: #ff4d4f;
+	color: white;
+	border: none;
+	border-radius: 50%;
+	width: 30px;
+	height: 30px;
+	font-size: 16px;
+	line-height: 30px;
+	text-align: center;
+	cursor: pointer;
+	opacity: 0.8;
+	transition: opacity 0.2s;
+}
+
+.delete-button:hover {
+	opacity: 1;
+}
+

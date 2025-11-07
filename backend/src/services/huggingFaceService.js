@@ -10,14 +10,16 @@ class HuggingFaceService {
 		// Try different models if one doesn't work
 		// Models that work with Hugging Face Inference API
 		this.models = [
-			'stabilityai/stable-diffusion-xl-base-1.0',
-			'runwayml/stable-diffusion-v1-5',
-			'stabilityai/stable-diffusion-2-1',
+			'prompthero/openjourney-v4',
+			// 'stabilityai/stable-diffusion-2-1-base',
+			// 'stabilityai/stable-diffusion-xl-base-1.0',
+			// 'runwayml/stable-diffusion-v1-5',
+			// 'stabilityai/stable-diffusion-2-1',
 		];
 		this.currentModelIndex = 0;
 	}
 
-	async generateImage(prompt, size = '1024x1024') {
+	async generateImage(prompt, size = '512x512') {
 		try {
 			const model = this.models[this.currentModelIndex];
 

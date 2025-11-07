@@ -8,7 +8,7 @@ import config from '../config/index.js';
 
 class ImageGenerationService {
   constructor() {
-    this.provider = config.imageProvider || 'mock'; // Default to mock for testing
+    this.provider = config.imageProvider || 'mock'; // Default to mock
   }
 
   async generateImage(prompt, size = '1024x1024', quality = 'standard') {
@@ -34,7 +34,15 @@ class ImageGenerationService {
   }
 
   setProvider(provider) {
-    if (['openai', 'stability', 'replicate', 'huggingface', 'mock'].includes(provider)) {
+    if (
+      [
+        'openai',
+        'stability',
+        'replicate',
+        'huggingface',
+        'mock',
+      ].includes(provider)
+    ) {
       this.provider = provider;
     } else {
       throw new Error(`Unsupported provider: ${provider}`);
